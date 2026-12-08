@@ -5,16 +5,16 @@
 
 ## 1. Visão geral
 
-Página de portfólio com apresentação pessoal e uma lista de projetos. O visitante pode **buscar** projetos por texto e **filtrar** por categoria. Os projetos que não correspondem ao filtro ficam **escondidos temporariamente** e voltam a aparecer quando o filtro é alterado ou limpo.
+Página de portfólio com apresentação pessoal e uma lista de projetos. O visitante pode **buscar** projetos por texto e **filtrar** pelas tecnologias usadas (Inteligência Artificial · Automação, HTML · CSS · JavaScript ou Python). Os projetos que não correspondem ao filtro ficam **escondidos temporariamente** e voltam a aparecer quando o filtro é alterado ou limpo.
 
 Projetos exibidos:
 
-| Projeto | Categoria | Tecnologias |
-|---|---|---|
-| LinkedIn Bot | Automação | Inteligência Artificial · Automação |
-| Calculadora Web | Web | HTML · CSS · JavaScript |
-| Portfólio de TI | Web | HTML · CSS · JavaScript |
-| Calculadora em Python | Python | Python |
+| Projeto | Categoria do filtro (`data-categoria`) |
+|---|---|
+| LinkedIn Bot | Inteligência Artificial · Automação |
+| Calculadora Web | HTML · CSS · JavaScript |
+| Portfólio de TI | HTML · CSS · JavaScript |
+| Calculadora em Python | Python |
 
 ## 2. Estrutura de arquivos
 
@@ -33,7 +33,7 @@ Os três arquivos principais precisam ficar **na mesma pasta**, pois o `index.ht
 
 ![Wireframe do portfólio nas versões desktop e celular](wireframe.svg)
 
-O esboço mostra duas versões:
+O esboço mostra duas versões (os botões de filtro do esboço ainda aparecem com os nomes antigos Web, Automação e Python; no código, eles usam as tecnologias):
 
 - **Desktop (a partir de 992px):** cartões em 3 colunas e filtros em uma única linha.
 - **Celular (até 767px):** tudo em uma coluna, com os filtros empilhados e os botões de categoria quebrando de linha.
@@ -116,7 +116,7 @@ Outros pontos:
 Copie um bloco `<article>` dentro de `#lista` no `index.html` e altere o conteúdo:
 
 ```html
-<article class="project" data-categoria="Web">
+<article class="project" data-categoria="HTML · CSS · JavaScript">
   <p class="category">Web</p>
   <h3>Nome do projeto</h3>
   <p>Descrição curta do projeto.</p>
@@ -124,7 +124,7 @@ Copie um bloco `<article>` dentro de `#lista` no `index.html` e altere o conteú
 </article>
 ```
 
-Se a categoria for nova, acrescente também uma `<option>` na lista `#categoria` e um botão em `#chips`, usando o mesmo nome em `data-filtro`. O contador inicial ("4 projetos encontrados") é recalculado pelo JavaScript ao carregar a página.
+Escreva em `data-categoria` exatamente o mesmo texto de uma das opções da lista `#categoria`. Se for uma combinação nova de tecnologias, acrescente também uma `<option>` na lista `#categoria` e um botão em `#chips`, usando o mesmo texto em `data-filtro`. O contador inicial ("4 projetos encontrados") é recalculado pelo JavaScript ao carregar a página.
 
 ## 8. Possíveis melhorias
 
