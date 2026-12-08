@@ -1,0 +1,257 @@
+/*
+  CSS: PALETA DE CORES (tema verde e preto)
+  As cores ficam em variáveis (custom properties) na raiz da página.
+  Para mudar o tema inteiro, basta editar os valores aqui, e todo o resto se atualiza.
+*/
+:root {
+    --fundo: #050805;          /* preto esverdeado do fundo da página */
+    --superficie: #0e170f;     /* fundo dos cartões e campos */
+    --verde-escuro: #0a3d20;   /* fundo do topo (hero) */
+    --verde: #2ee66b;          /* verde de destaque: bordas, links, foco */
+    --verde-claro: #b8f5cb;    /* texto de apoio sobre o verde escuro */
+    --texto: #e6f4e8;          /* texto principal */
+    --texto-suave: #9ab9a0;    /* texto secundário */
+    --borda: #1f3a22;          /* bordas discretas */
+  }
+  
+  /*
+    CSS RESPONSIVO: box-sizing: border-box faz o padding e a borda entrarem
+    na largura declarada. Assim, um elemento com width: 100% não estoura a tela.
+  */
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+  
+  body {
+    margin: 0;
+    background: var(--fundo);
+    color: var(--texto);
+    /* Atalho: font: tamanho/altura-da-linha família. Usa a fonte do sistema do usuário. */
+    font: 1rem/1.6 system-ui, sans-serif;
+  }
+  
+  /*
+    CSS RESPONSIVO: .shell limita a largura em telas grandes (max-width)
+    e centraliza o bloco com margin-inline: auto. Em telas pequenas ele
+    ocupa toda a largura, mantendo só o espaço lateral do padding.
+  */
+  .shell {
+    max-width: 1120px;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  
+  /*
+    CSS RESPONSIVO: clamp(mínimo, ideal, máximo) faz o espaço crescer ou
+    diminuir junto com a tela (7vw = 7% da largura), sem passar dos limites.
+  */
+  .hero {
+    background: var(--verde-escuro);
+    color: white;
+    padding: clamp(2.5rem, 7vw, 5.5rem) 0;
+    border-bottom: 3px solid var(--verde);
+  }
+  
+  .role {
+    color: var(--verde-claro);
+    font-weight: 650;
+    margin: 0 0 .45rem;
+  }
+  
+  /* O mesmo clamp() aplicado à fonte: o título encolhe no celular e cresce no desktop. */
+  h1 {
+    font-size: clamp(2.6rem, 8vw, 5rem);
+    line-height: 1.04;
+    margin: 0 0 1rem;
+  }
+  
+  /* "ch" é a largura de um caractere "0": limita a linha a ~44 caracteres para facilitar a leitura. */
+  .intro {
+    max-width: 44ch;
+    font-size: 1.15rem;
+    margin: 0;
+  }
+  
+  .hero a {
+    color: var(--verde);
+    display: inline-block;
+    margin-top: 1.25rem;
+    text-underline-offset: .25em;
+  }
+  
+  main {
+    padding-block: 2.5rem 3.5rem;
+  }
+  
+  h2 {
+    font-size: 2rem;
+    margin: 0 0 .9rem;
+  }
+  
+  .filters {
+    margin-bottom: .75rem;
+  }
+  
+  .filters label {
+    display: block;
+    font-weight: 650;
+    margin-bottom: .25rem;
+  }
+  
+  /*
+    CSS RESPONSIVO: os botões de filtro usam flexbox com flex-wrap, então
+    quebram para a linha de baixo quando a tela é estreita, sem precisar de media query.
+  */
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin-top: .25rem;
+  }
+  
+  .chip {
+    padding: .35rem .9rem;
+    border: 1px solid var(--verde);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--texto);
+    font: inherit;
+    cursor: pointer;
+  }
+  
+  .chip:hover {
+    background: var(--borda);
+  }
+  
+  /* Estado ativo: o CSS reage ao atributo aria-pressed que o JavaScript atualiza. */
+  .chip[aria-pressed="true"] {
+    background: var(--verde);
+    color: var(--fundo);
+    font-weight: 650;
+  }
+  
+  .status {
+    margin: .8rem 0 1rem;
+    color: var(--texto-suave);
+  }
+  
+  /* Cartão de projeto: a borda superior verde destaca cada item. */
+  .project {
+    height: 100%;
+    background: var(--superficie);
+    border: 1px solid var(--borda);
+    border-top: 4px solid var(--verde);
+    padding: 1.25rem;
+    border-radius: .75rem;
+  }
+  
+  .category {
+    color: var(--verde);
+    font-size: .85rem;
+    font-weight: 750;
+    margin: 0 0 .35rem;
+  }
+  
+  .project h3 {
+    font-size: 1.25rem;
+    margin: 0 0 .45rem;
+  }
+  
+  .project p {
+    margin-bottom: .65rem;
+  }
+  
+  .stack {
+    color: var(--texto-suave);
+    font-size: .9rem;
+  }
+  
+  footer {
+    border-top: 1px solid var(--borda);
+    padding-block: 1.1rem;
+    color: var(--texto-suave);
+  }
+  
+  /*
+    Acessibilidade: :focus-visible mostra um contorno só quando o usuário
+    navega pelo teclado (Tab), para saber onde está o foco.
+  */
+  :focus-visible {
+    outline: 3px solid var(--verde);
+    outline-offset: 4px;
+  }
+  
+  /*
+    JAVASCRIPT + CSS: o script usa a propriedade hidden para esconder cartões.
+    O !important garante que nenhuma outra regra (como display: grid) desfaça isso.
+  */
+  [hidden] {
+    display: none !important;
+  }
+  
+  /*
+    CSS RESPONSIVO: CSS Grid cria o layout em colunas. Por padrão (celular) tudo
+    fica em uma coluna só. "gap" é o espaço entre os itens.
+  */
+  .filters,
+  .grid {
+    display: grid;
+    gap: 1rem;
+  }
+  
+  .filters {
+    align-items: end; /* alinha os campos pela parte de baixo */
+  }
+  
+  .filters input,
+  .filters select,
+  .filters button {
+    width: 100%;
+    min-height: 2.55rem;
+    padding: .4rem .75rem;
+    border: 1px solid var(--verde);
+    border-radius: .375rem;
+    background: var(--superficie);
+    color: var(--texto);
+    font: inherit; /* herda a fonte do body em vez da fonte padrão do navegador */
+  }
+  
+  .filters input::placeholder {
+    color: var(--texto-suave);
+  }
+  
+  .filters button {
+    cursor: pointer;
+  }
+  
+  .filters button:hover {
+    background: var(--verde);
+    color: var(--fundo);
+  }
+  
+  /*
+    CSS RESPONSIVO (MEDIA QUERIES): as regras abaixo só valem a partir de certa
+    largura de tela, seguindo a abordagem "mobile first":
+    - até 767px: uma coluna (as regras de cima);
+    - a partir de 768px (tablet): filtros em 3 colunas e cartões em 2 colunas;
+    - a partir de 992px (desktop): cartões em 3 colunas.
+    "fr" divide o espaço disponível em frações, e minmax(0, 1fr) impede que
+    o conteúdo force a coluna a ficar mais larga que o previsto.
+  */
+  @media (min-width: 768px) {
+    .filters {
+      grid-template-columns: 2fr 1.33fr .67fr;
+    }
+  
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  
+  @media (min-width: 992px) {
+    .grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }

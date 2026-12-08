@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<!--
+  HTML5 SEMÂNTICO: a declaração <!DOCTYPE html> avisa ao navegador que o
+  documento usa HTML5. O atributo lang="pt-BR" informa o idioma da página
+  para navegadores, buscadores e leitores de tela.
+-->
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+
+  <!--
+    CSS RESPONSIVO: a meta viewport faz a página se ajustar à largura real
+    da tela do celular, em vez de aparecer "zoom out" como uma página de desktop.
+    Sem ela, as media queries do CSS não funcionariam direito no mobile.
+  -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfólio de TI · Hiram Pessoa Carneiro</title>
+
+  <!-- Liga este HTML ao arquivo de estilos (style.css, na mesma pasta). -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <!--
+    HTML5 SEMÂNTICO: em vez de usar só <div>, a página usa tags que dizem o
+    que cada parte é: <header> (apresentação), <main> (conteúdo principal),
+    <section> (bloco temático), <article> (item independente) e <footer> (rodapé).
+    Isso ajuda a acessibilidade, o SEO e a organização do código.
+  -->
+  <header class="hero">
+    <!-- .shell é um contêiner que limita a largura e centraliza o conteúdo. -->
+    <div class="shell">
+      <p class="role">Portfólio de TI · Desenvolvimento e automação</p>
+      <!-- Só existe um <h1> por página: ele é o título principal. -->
+      <h1>Hiram Pessoa Carneiro</h1>
+      <p class="intro">
+        Estudante de Tecnologia da Informação. Desenvolvo interfaces, crio automações com IA e programo em Python e JavaScript.
+      </p>
+      <!-- Link âncora: href="#projetos" rola até o elemento com id="projetos". -->
+      <a href="#projetos">Ver projetos</a>
+    </div>
+  </header>
+
+  <!-- <main> contém o conteúdo principal e deve aparecer só uma vez na página. -->
+  <main class="shell">
+    <!--
+      HTML5 SEMÂNTICO: aria-labelledby liga a seção ao título dela (id="titulo-projetos"),
+      para que leitores de tela anunciem o nome da seção.
+    -->
+    <section id="projetos" aria-labelledby="titulo-projetos">
+      <h2 id="titulo-projetos">Projetos</h2>
+
+      <!--
+        EVENTOS E DOM: estes três controles (busca, categoria e botão) são
+        "ouvidos" pelo JavaScript em script.js. A busca e a categoria
+        funcionam juntas, filtrando os mesmos cartões.
+      -->
+      <div class="filters">
+        <div>
+          <!-- label + for: associa o texto ao campo, e clicar no texto foca o campo. -->
+          <label for="busca">Buscar projeto</label>
+          <input id="busca" type="search" placeholder="Ex.: Python">
+        </div>
+
+        <div>
+          <label for="categoria">Categoria</label>
+          <select id="categoria">
+            <!-- value="" significa "sem filtro": o JavaScript usa isso para mostrar tudo. -->
+            <option value="">Todas</option>
+            <option>Web</option>
+            <option>Automação</option>
+            <option>Python</option>
+          </select>
+        </div>
+
+        <div>
+          <!-- type="button" evita que o botão tente enviar um formulário. -->
+          <button id="limpar" type="button">Limpar filtros</button>
+        </div>
+      </div>
+
+      <!--
+        EVENTOS E DOM: botões de filtro rápido. Ao clicar em um deles, o JavaScript
+        esconde temporariamente os projetos de outras categorias. Clicar em "Todos"
+        (ou em "Limpar filtros") faz os projetos escondidos voltarem a aparecer.
+        data-filtro guarda a categoria do botão, e aria-pressed indica para leitores
+        de tela qual botão está ativo.
+      -->
+      <div class="chips" id="chips" role="group" aria-label="Filtrar projetos por categoria">
+        <button type="button" class="chip" data-filtro="" aria-pressed="true">Todos</button>
+        <button type="button" class="chip" data-filtro="Web" aria-pressed="false">Web</button>
+        <button type="button" class="chip" data-filtro="Automação" aria-pressed="false">Automação</button>
+        <button type="button" class="chip" data-filtro="Python" aria-pressed="false">Python</button>
+      </div>
+
+      <!--
+        role="status" faz leitores de tela anunciarem o texto sempre que ele muda.
+        EVENTOS E DOM: o JavaScript reescreve este parágrafo a cada filtro aplicado.
+      -->
+      <p id="status" class="status" role="status">4 projetos encontrados</p>
+
+      <!--
+        EVENTOS E DOM: o JavaScript percorre os <article> dentro de #lista.
+        O atributo data-categoria guarda a categoria de cada projeto, e o
+        script o lê com card.dataset.categoria para aplicar o filtro.
+      -->
+      <div id="lista" class="grid">
+        <article class="project" data-categoria="Automação">
+          <p class="category">Automação</p>
+          <h3>LinkedIn Bot</h3>
+          <p>Bot que automatiza tarefas no LinkedIn usando inteligência artificial.</p>
+          <p class="stack">Inteligência Artificial · Automação</p>
+        </article>
+
+        <article class="project" data-categoria="Web">
+          <p class="category">Web</p>
+          <h3>Calculadora Web</h3>
+          <p>Calculadora com interface responsiva e operações feitas em JavaScript.</p>
+          <p class="stack">HTML · CSS · JavaScript</p>
+        </article>
+
+        <article class="project" data-categoria="Web">
+          <p class="category">Web</p>
+          <h3>Portfólio de TI</h3>
+          <p>Página de portfólio com busca e filtro de projetos por categoria.</p>
+          <p class="stack">HTML · CSS · JavaScript</p>
+        </article>
+
+        <article class="project" data-categoria="Python">
+          <p class="category">Python</p>
+          <h3>Calculadora em Python</h3>
+          <p>Calculadora desenvolvida em Python com as operações básicas.</p>
+          <p class="stack">Python</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- <footer> é o rodapé da página. -->
+  <footer>
+    <div class="shell">Hiram Pessoa Carneiro · Portfólio de TI</div>
+  </footer>
+
+  <!--
+    JAVASCRIPT: o script fica no fim do <body> para que todos os elementos acima
+    já existam quando ele rodar.
+  -->
+  <script src="script.js"></script>
+</body>
+
+</html>
